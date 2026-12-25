@@ -1,0 +1,2850 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thel Nady Zaw — Editorial CV & Portfolio</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Display), Plus Jakarta Sans (Clean Body), Caveat (Handwriting) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — "MODERN STUDIO PRINT" (MATTE, ZERO NEON GLOW)
+       ========================================================================== */
+    :root {
+      --stone: #F3F1ED;
+      --cream: #FAF7F2;
+      --eggplant: #24172E;
+      --eggplant-mid: #2F1F3D;
+      --eggplant-soft: #3B274C;
+      --ribbon-bg: #352147;
+      --periwinkle: #D8DCF8;
+      --royal-iris: #5E2FA8;
+      --hand-purple: #4B228F;
+      --soft-lavender: #E4DBFB;
+      --lavender-mid: #CBB6F7;
+      --berry: #C93B76;
+      --dusty-pink: #F08AB4;
+      --blush: #F7D8E5;
+
+      --ink-border: 2px solid #24172E;
+      --shadow-ink: 5px 5px 0 #24172E;
+      --shadow-ink-sm: 3px 3px 0 #24172E;
+      --shadow-berry: 5px 5px 0 #C93B76;
+
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--stone);
+      color: var(--eggplant);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--stone);
+      color: var(--eggplant);
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Subtle matte print paper grain */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+      opacity: 0.026;
+      background-image:
+        radial-gradient(#24172E 0.6px, transparent 0.6px),
+        radial-gradient(#5E2FA8 0.5px, transparent 0.5px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* Chapter container leaving clean gutter for left scroll-down line */
+    .chapter-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 2.75rem;
+      padding-right: 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 640px) {
+      .chapter-inner {
+        padding-left: 4.25rem;
+        padding-right: 2rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .chapter-inner {
+        padding-left: 5.25rem;
+        padding-right: 2.75rem;
+      }
+    }
+
+    /* Strict 3-Color Alternating Matte Chapters (8 Sections) */
+    .ch-stone { background-color: var(--stone); color: var(--eggplant); }
+    .ch-eggplant { background-color: var(--eggplant); color: var(--cream); }
+    .ch-periwinkle { background-color: var(--periwinkle); color: var(--eggplant); }
+
+    section[id] {
+      position: relative;
+      padding-top: 5.25rem;
+      padding-bottom: 5.25rem;
+      overflow-x: clip;
+    }
+    #intro {
+      padding-top: 5.5rem;
+      padding-bottom: 4.25rem;
+    }
+
+    /* Section Header Typography & Morphing Icons */
+    .sec-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .sec-num {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1;
+      color: var(--berry);
+      letter-spacing: -0.04em;
+    }
+    .ch-eggplant .sec-num {
+      color: var(--dusty-pink);
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.4rem 0;
+      color: var(--eggplant);
+    }
+    .ch-eggplant .sec-title {
+      color: var(--cream);
+    }
+
+    /* Morphing Section Icons (Education Open Book & Awards Pulsing Star) */
+    .morph-icon {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--berry);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ch-eggplant .morph-icon {
+      color: var(--dusty-pink);
+    }
+    .morph-book .book-left,
+    .morph-book .book-right {
+      transform-origin: 12px 18px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .morph-book.is-morphed .book-left,
+    .morph-book:hover .book-left {
+      transform: rotate(-10deg) scaleX(1.06);
+    }
+    .morph-book.is-morphed .book-right,
+    .morph-book:hover .book-right {
+      transform: rotate(10deg) scaleX(1.06);
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.14) rotate(12deg); }
+    }
+    .morph-star svg {
+      animation: starPulse 3.2s ease-in-out infinite;
+    }
+
+    /* Formal / Personal Mode Helpers */
+    .personal-only { display: none; }
+    body.personal-mode .personal-only {
+      display: block;
+      animation: noteReveal 0.35s ease forwards;
+    }
+    body.personal-mode .formal-only { display: none; }
+    .hand-note {
+      font-family: var(--font-hand);
+      font-size: 1.42rem;
+      line-height: 1.25;
+      color: var(--hand-purple);
+    }
+    .ch-eggplant .hand-note {
+      color: var(--soft-lavender);
+    }
+    @keyframes noteReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--berry);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       2. CALM FIXED TOP HEADER (NO NAME, LEFT FLOATING BUBBLES, RIGHT TOGGLE)
+       ========================================================================== */
+    #top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1.5px solid rgba(36, 23, 46, 0.14);
+      transition: background-color 0.32s ease, border-color 0.32s ease;
+    }
+    #top-header[data-theme="stone"] {
+      background-color: rgba(243, 241, 237, 0.95);
+      border-bottom-color: rgba(36, 23, 46, 0.14);
+    }
+    #top-header[data-theme="eggplant"] {
+      background-color: rgba(36, 23, 46, 0.95);
+      border-bottom-color: rgba(203, 182, 247, 0.22);
+    }
+    #top-header[data-theme="periwinkle"] {
+      background-color: rgba(216, 220, 248, 0.95);
+      border-bottom-color: rgba(36, 23, 46, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .bubble-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0.2rem 0.15rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .bubble-nav::-webkit-scrollbar { display: none; }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .nav-bubble {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 0.65rem;
+      border-radius: 9999px;
+      border: 2px solid var(--eggplant);
+      background-color: var(--cream);
+      color: var(--eggplant);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      animation: bubbleFloat 3.8s ease-in-out infinite;
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.25s ease, transform 0.22s ease;
+    }
+    .nav-bubble:nth-child(2n) { animation-delay: -0.7s; }
+    .nav-bubble:nth-child(3n) { animation-delay: -1.4s; }
+    .nav-bubble:nth-child(4n) { animation-delay: -2.1s; }
+    .nav-bubble:hover {
+      animation-play-state: paused;
+      transform: translateY(-2px) scale(1.04);
+    }
+    .nav-bubble svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .bubble-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-left 0.24s ease;
+    }
+    .nav-bubble.is-active .bubble-label,
+    .nav-bubble:hover .bubble-label {
+      max-width: 120px;
+      opacity: 1;
+      margin-left: 0.38rem;
+    }
+    .nav-bubble:not(.is-active)[data-theme="eggplant"] {
+      background-color: var(--eggplant-soft);
+      color: var(--soft-lavender);
+      border-color: rgba(203, 182, 247, 0.45);
+    }
+    .nav-bubble.is-active[data-theme="stone"] {
+      background-color: var(--eggplant);
+      color: var(--cream);
+      border-color: var(--eggplant);
+      box-shadow: 2.5px 2.5px 0 var(--berry);
+    }
+    .nav-bubble.is-active[data-theme="eggplant"] {
+      background-color: var(--dusty-pink);
+      color: var(--eggplant);
+      border-color: var(--cream);
+      box-shadow: 2.5px 2.5px 0 var(--soft-lavender);
+    }
+    .nav-bubble.is-active[data-theme="periwinkle"] {
+      background-color: var(--berry);
+      color: var(--cream);
+      border-color: var(--eggplant);
+      box-shadow: 2.5px 2.5px 0 var(--eggplant);
+    }
+
+    /* Right-side Formal / Personal Pill Switch */
+    .mode-switch {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--cream);
+      border: 2px solid var(--eggplant);
+      border-radius: 9999px;
+      padding: 2px;
+      box-shadow: var(--shadow-ink-sm);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--eggplant);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.36rem 0.76rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+    }
+    .mode-btn.is-active-formal {
+      background-color: var(--eggplant);
+      color: var(--cream);
+    }
+    .mode-btn.is-active-personal {
+      background-color: var(--berry);
+      color: var(--cream);
+    }
+
+    /* ==========================================================================
+       3. CONTINUOUS VERTICAL SCROLL-DOWN LINE (NODES 01–08)
+       ========================================================================== */
+    .scroll-rail {
+      position: fixed;
+      left: 8px;
+      top: 76px;
+      bottom: 20px;
+      width: 26px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) { .scroll-rail { left: 16px; } }
+    @media (min-width: 1024px) { .scroll-rail { left: 26px; } }
+
+    .scroll-track {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      background-color: rgba(201, 59, 118, 0.24);
+    }
+    #scroll-line-fill {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 0%;
+      background-color: var(--berry);
+      border-radius: 99px;
+    }
+    .scroll-node {
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1.8px solid var(--eggplant);
+      background-color: var(--cream);
+      color: var(--eggplant);
+      font-size: 0.56rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .scroll-node.is-lit {
+      background-color: var(--berry);
+      color: var(--cream);
+      transform: scale(1.16);
+    }
+
+    /* ==========================================================================
+       4. [01] HERO — SIDE-BY-SIDE & FRAMELESS 3D CUTOUT HEADSHOT
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+      gap: 0.9rem;
+      align-items: center;
+    }
+    @media (max-width: 520px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      .hero-3d-stage {
+        order: -1;
+      }
+    }
+    @media (min-width: 640px) { .hero-grid { gap: 2rem; } }
+    @media (min-width: 1024px) { .hero-grid { gap: 3.5rem; } }
+
+    .hero-num-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.72rem;
+      border-radius: 9999px;
+      background-color: var(--cream);
+      border: 1.8px solid var(--eggplant);
+      box-shadow: var(--shadow-ink-sm);
+      color: var(--eggplant);
+      margin-bottom: 0.8rem;
+    }
+
+    /* Name STRICTLY PURPLE (#24172E & #5E2FA8) */
+    .hero-name {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: clamp(2.15rem, 5.4vw, 4.35rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.7rem 0;
+      color: var(--eggplant);
+    }
+    .hero-name span {
+      font-style: italic;
+      font-weight: 700;
+      color: var(--royal-iris);
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.88rem, 1.7vw, 1.12rem);
+      font-weight: 700;
+      color: var(--eggplant);
+      margin: 0 0 0.75rem 0;
+      line-height: 1.38;
+    }
+    .hero-bio {
+      font-size: clamp(0.84rem, 1.4vw, 0.98rem);
+      line-height: 1.62;
+      color: rgba(36, 23, 46, 0.86);
+      max-width: 520px;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1.5rem;
+    }
+
+    .jump-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: 9999px;
+      background-color: var(--eggplant);
+      color: var(--cream);
+      border: var(--ink-border);
+      box-shadow: var(--shadow-berry);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .jump-contact-btn:hover {
+      background-color: var(--royal-iris);
+      transform: translateY(-2px);
+    }
+
+    /* Frameless 3D Cutout Stage (NO frame, NO border, NO box) */
+    .hero-3d-stage {
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .hero-3d-scene {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4 / 5;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+    }
+    .hero-warm-light {
+      position: absolute;
+      inset: 8% 6% 4% 6%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 244, 232, 0.95) 0%, rgba(228, 219, 251, 0.72) 45%, rgba(243, 241, 237, 0) 74%);
+      transform: translateZ(-36px);
+      pointer-events: none;
+    }
+    .hero-blob-back {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(-26px);
+      pointer-events: none;
+    }
+    .hero-blob-mid {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(-12px);
+      pointer-events: none;
+    }
+    .hero-cutout-fg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform: translateZ(26px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    #hero-cutout-canvas,
+    #hero-cutout-fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      filter: drop-shadow(0 12px 18px rgba(36, 23, 46, 0.18));
+    }
+    #hero-cutout-fallback {
+      display: none;
+      mix-blend-mode: lighten;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       5. LIVING PINK FLOWER "GRAB CV PHOTO" BADGE (HANDWRITING LABEL, NO BOX)
+       ========================================================================== */
+    .flower-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.12rem;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+    }
+    .flower-hand-label {
+      display: inline-block;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0 0.2rem;
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--hand-purple);
+      white-space: nowrap;
+      transform: rotate(-3deg);
+      transition: transform 0.25s ease;
+    }
+    .ch-eggplant .flower-hand-label {
+      color: var(--soft-lavender);
+    }
+    .flower-badge:hover .flower-hand-label {
+      transform: rotate(-1.5deg) scale(1.04);
+    }
+    @keyframes arrowBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    .flower-arrow {
+      width: 24px;
+      height: 24px;
+      color: var(--berry);
+      animation: arrowBob 1.5s ease-in-out infinite;
+    }
+    .ch-eggplant .flower-arrow {
+      color: var(--dusty-pink);
+    }
+    .flower-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .flower-wrap { width: 112px; height: 112px; }
+    }
+    .flower-petals-scale {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .flower-badge:hover .flower-petals-scale,
+    .flower-badge:focus-visible .flower-petals-scale {
+      transform: scale(1.1);
+    }
+    .flower-petals-svg {
+      width: 100%;
+      height: 100%;
+      transform-origin: center;
+      animation: slowSpin 20s linear infinite;
+    }
+    .flower-center-photo {
+      position: absolute;
+      width: 55%;
+      height: 55%;
+      border-radius: 9999px;
+      border: 2.5px solid var(--eggplant);
+      background-color: #E8E6E1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flower-center-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .flower-hover-dl {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(36, 23, 46, 0.78);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .flower-badge:hover .flower-hover-dl,
+    .flower-badge:focus-visible .flower-hover-dl {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       6. SCULPTED RICH EGGPLANT QUOTE BLOCK (SCROLL-LINKED PROGRESSIVE REVEAL)
+       ========================================================================== */
+    .quote-scrub-shell {
+      margin-top: 3.25rem;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 10px;
+      padding-bottom: 10px;
+    }
+    .quote-layer-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      will-change: transform, opacity;
+    }
+    .quote-offset-layer {
+      position: absolute;
+      inset: 0;
+      background-color: var(--periwinkle);
+      border: 2px solid var(--eggplant);
+      border-radius: 48px 14px 48px 48px;
+      transform: translate(10px, 10px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .quote-sculpted {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background-color: var(--eggplant);
+      color: var(--stone);
+      border: 2.5px solid var(--eggplant);
+      border-radius: 48px 14px 48px 48px;
+      padding: 2.1rem 1.85rem 2.1rem 2rem;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .quote-sculpted { padding: 2.75rem 3.25rem; }
+    }
+    .quote-starburst {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      width: 48px;
+      height: 48px;
+      animation: slowSpin 22s linear infinite;
+      pointer-events: none;
+    }
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 4.5rem;
+      line-height: 0.65;
+      color: var(--berry);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .quote-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.22rem, 2.6vw, 1.9rem);
+      line-height: 1.36;
+      margin: 0;
+      color: var(--stone);
+      display: block;
+      will-change: opacity, transform;
+    }
+    .quote-highlight {
+      color: var(--dusty-pink);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       7. QUIET BLENDED TRANSITION MARQUEE RIBBON (01 → 02)
+       ========================================================================== */
+    .marquee-ribbon {
+      background-color: var(--ribbon-bg);
+      border-top: 2px solid var(--eggplant);
+      border-bottom: 2px solid var(--eggplant);
+      padding: 0.9rem 0;
+      overflow: hidden;
+      user-select: none;
+    }
+    .marquee-velocity {
+      will-change: transform;
+      transition: transform 0.25s ease-out;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLoop 30s linear infinite;
+    }
+    .marquee-ribbon:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeLoop {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .marquee-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--soft-lavender);
+      padding: 0 1.65rem;
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      color: var(--dusty-pink);
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       8. [02] PASSIONS — GENEROUS EDITORIAL STATEMENT (RICH EGGPLANT)
+       ========================================================================== */
+    .passions-card {
+      background-color: var(--eggplant-mid);
+      border: 2px solid rgba(228, 219, 251, 0.28);
+      border-radius: 32px;
+      padding: 2.25rem 1.75rem;
+      box-shadow: 7px 7px 0 #160D1E;
+      max-width: 920px;
+    }
+    @media (min-width: 640px) {
+      .passions-card { padding: 3.25rem 3.5rem; }
+    }
+    .passions-statement {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 3vw, 2.2rem);
+      line-height: 1.48;
+      color: var(--cream);
+      margin: 0;
+    }
+    .passions-statement em {
+      color: var(--dusty-pink);
+      font-style: italic;
+    }
+    .passions-toggle-row {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1.5px solid rgba(228, 219, 251, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .inline-mode-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--eggplant-soft);
+      border: 1.8px solid rgba(228, 219, 251, 0.4);
+      border-radius: 9999px;
+      padding: 0.4rem 0.95rem;
+      color: var(--soft-lavender);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .inline-mode-cue:hover {
+      background-color: var(--berry);
+      color: var(--cream);
+      border-color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       9. [03] EDUCATION — DIRECTIONAL ROADMAP CARDS (MUTED PERIWINKLE)
+       ========================================================================== */
+    .edu-roadmap {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.15rem;
+    }
+    @media (min-width: 860px) {
+      .edu-roadmap {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 1.25rem;
+      }
+    }
+    .edu-box {
+      flex: 1 1 0;
+      background-color: var(--cream);
+      border: var(--ink-border);
+      border-radius: 26px;
+      padding: 1.85rem;
+      box-shadow: var(--shadow-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .edu-year-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      background-color: var(--berry);
+      color: var(--cream);
+      border: 1.8px solid var(--eggplant);
+      margin-bottom: 0.9rem;
+    }
+    .edu-degree {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--eggplant);
+      margin: 0 0 0.35rem 0;
+      line-height: 1.2;
+    }
+    .edu-school {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--royal-iris);
+      margin: 0 0 0.6rem 0;
+    }
+    .edu-meta {
+      font-size: 0.88rem;
+      color: rgba(36, 23, 46, 0.82);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .edu-margin-box {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1.5px dashed rgba(36, 23, 46, 0.22);
+    }
+    .edu-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--berry);
+      flex-shrink: 0;
+    }
+    .edu-arrow-svg-desktop { display: none; }
+    .edu-arrow-svg-mobile { display: block; }
+    @media (min-width: 860px) {
+      .edu-arrow-svg-desktop { display: block; }
+      .edu-arrow-svg-mobile { display: none; }
+    }
+
+    /* ==========================================================================
+       10. [04] EXPERIENCES — HORIZONTAL SWIPEABLE 3D POPPING BUBBLE FLIP DECK
+       ========================================================================== */
+    .exp-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .exp-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .exp-counter {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.42rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--cream);
+      border: 2px solid var(--eggplant);
+      box-shadow: var(--shadow-ink-sm);
+      color: var(--eggplant);
+    }
+    .deck-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: var(--ink-border);
+      background-color: var(--berry);
+      color: var(--cream);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-ink-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .deck-nav-btn:hover:not(:disabled) {
+      background-color: var(--eggplant);
+      transform: scale(1.06);
+    }
+    .deck-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .exp-viewport {
+      overflow: hidden;
+      padding: 0.65rem 0.25rem 1.65rem;
+      touch-action: pan-y;
+    }
+    .exp-track {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .exp-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .exp-slide {
+      min-width: 0;
+    }
+    .exp-slide.is-hidden {
+      display: none;
+    }
+
+    /* Popping 3D Graphic Bubble Flip Card */
+    .postcard {
+      perspective: 1300px;
+      cursor: pointer;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .postcard:hover {
+      transform: translateY(-7px) scale(1.015);
+    }
+    .postcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 395px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .postcard.is-flipped .postcard-inner {
+      transform: rotateY(180deg);
+    }
+    .postcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 2.5px solid var(--eggplant);
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .postcard-front {
+      background-color: var(--cream);
+      box-shadow:
+        inset 0 4px 0 rgba(255, 255, 255, 0.9),
+        0 9px 0 var(--eggplant),
+        0 15px 0 rgba(36, 23, 46, 0.12);
+      padding: 0.9rem 0.9rem 1.05rem;
+    }
+    .postcard-back {
+      transform: rotateY(180deg);
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+    .postcard-back.back-eggplant {
+      background-color: var(--eggplant);
+      color: var(--cream);
+      box-shadow:
+        inset 0 4px 0 rgba(228, 219, 251, 0.22),
+        0 9px 0 var(--berry),
+        0 15px 0 rgba(36, 23, 46, 0.18);
+    }
+    .postcard-back.back-periwinkle {
+      background-color: var(--periwinkle);
+      color: var(--eggplant);
+      box-shadow:
+        inset 0 4px 0 rgba(255, 255, 255, 0.75),
+        0 9px 0 var(--eggplant),
+        0 15px 0 rgba(36, 23, 46, 0.14);
+    }
+    .pc-img-box {
+      width: 100%;
+      height: 205px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--eggplant);
+      position: relative;
+      background-color: var(--stone);
+    }
+    .pc-img-box.is-logo {
+      background-color: #FFFFFF;
+      padding: 0.75rem;
+    }
+    .pc-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pc-img-box.is-logo img {
+      object-fit: contain;
+    }
+    .pc-num-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background-color: var(--berry);
+      color: var(--cream);
+      border: 2px solid var(--eggplant);
+      box-shadow: 0 3px 0 var(--eggplant);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pc-meta-pill {
+      position: absolute;
+      top: 12px;
+      right: 10px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.26rem 0.68rem;
+      border-radius: 9999px;
+      background-color: var(--periwinkle);
+      color: var(--eggplant);
+      border: 2px solid var(--eggplant);
+      box-shadow: 0 2.5px 0 var(--eggplant);
+      max-width: 68%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pc-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.85rem 0.3rem 0.1rem;
+    }
+    .pc-role {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--eggplant);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .pc-org {
+      font-size: 0.8rem;
+      color: var(--royal-iris);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .pc-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 0.15rem;
+    }
+    .pc-flip-stamp {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.34rem 0.82rem;
+      border-radius: 9999px;
+      background-color: var(--blush);
+      color: var(--eggplant);
+      border: 2px solid var(--eggplant);
+      box-shadow: 0 3px 0 var(--eggplant);
+    }
+
+    .exp-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+    .exp-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      border: 2px solid var(--eggplant);
+      background-color: var(--cream);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .exp-dot.is-active {
+      width: 28px;
+      background-color: var(--berry);
+    }
+
+    /* ==========================================================================
+       11. [05] AWARDS & HONORS — DIRECTLY VISIBLE REAL PHOTOS (RICH EGGPLANT)
+       ========================================================================== */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .awards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .award-card {
+      background-color: var(--cream);
+      color: var(--eggplant);
+      border: 2.5px solid var(--eggplant);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--berry);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease;
+    }
+    .award-card:hover {
+      transform: translateY(-5px);
+    }
+    .award-photo-btn {
+      display: block;
+      width: 100%;
+      height: 240px;
+      padding: 0;
+      border: none;
+      border-bottom: 2.5px solid var(--eggplant);
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+      background-color: var(--eggplant-mid);
+    }
+    .award-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .award-photo-btn:hover img {
+      transform: scale(1.04);
+    }
+    .award-year-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 0.26rem 0.7rem;
+      border-radius: 9999px;
+      background-color: var(--berry);
+      color: var(--cream);
+      border: 2px solid var(--eggplant);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .award-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .award-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--eggplant);
+      margin: 0 0 0.45rem 0;
+      line-height: 1.25;
+    }
+    .award-issuer {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--royal-iris);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       12. [06] RECOMMENDATIONS — 3D COLORFUL STACKED BUBBLE DECK (PERIWINKLE)
+       ========================================================================== */
+    .rec-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .rec-stage-row {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) { .rec-stage-row { gap: 1.35rem; } }
+
+    .rec-deck {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 390px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    @media (max-width: 560px) {
+      .rec-deck { min-height: 455px; }
+    }
+    .rec-bubble-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 34px;
+      border: 2.5px solid var(--eggplant);
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+      user-select: none;
+      overflow-y: auto;
+    }
+    @media (min-width: 640px) {
+      .rec-bubble-card { padding: 2.15rem 2.35rem; }
+    }
+    .rec-quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(0.96rem, 1.9vw, 1.16rem);
+      line-height: 1.55;
+      margin: 0.65rem 0 1rem;
+    }
+    .rec-author-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 0;
+    }
+    .rec-author-role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.84;
+      margin: 0.15rem 0 0;
+    }
+    .rec-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .rec-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 2px solid var(--eggplant);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s ease, width 0.25s ease;
+    }
+    .rec-dot.is-active { width: 30px; }
+
+    /* ==========================================================================
+       13. [07] INTERESTS — AUTO-DRIFTING EDITORIAL STICKERS (SOFT STONE)
+       ========================================================================== */
+    .sticker-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+      50% { transform: translateY(-6px) rotate(var(--r, 0deg)); }
+    }
+    .sticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.3rem;
+      border-radius: 20px;
+      border: 2.2px solid var(--eggplant);
+      box-shadow: 4px 4px 0 var(--eggplant);
+      font-size: 0.94rem;
+      font-weight: 700;
+      animation: stickerFloat 4.6s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+    .sticker-pill:nth-child(2n) { animation-delay: -1.1s; animation-duration: 5.2s; }
+    .sticker-pill:nth-child(3n) { animation-delay: -2.2s; animation-duration: 4.2s; }
+    .sticker-pill:hover {
+      animation-play-state: paused;
+      transform: scale(1.06) rotate(0deg) !important;
+    }
+    .sticker-pill svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       14. [08] CONTACT — CLEAN FORM-FREE HUB (RICH EGGPLANT)
+       ========================================================================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 2.25rem;
+      align-items: center;
+      background-color: var(--eggplant-mid);
+      border: 2px solid rgba(228, 219, 251, 0.28);
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 7px 7px 0 #160D1E;
+    }
+    @media (min-width: 768px) {
+      .contact-layout {
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+        padding: 2.75rem;
+      }
+    }
+    .contact-flower-hub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    @media (min-width: 768px) {
+      .contact-flower-hub {
+        border-right: 2px dashed rgba(228, 219, 251, 0.22);
+        padding-right: 2rem;
+      }
+    }
+    .contact-invite {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--cream);
+      margin: 0 0 1.5rem 0;
+    }
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 540px) {
+      .socials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .social-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 18px;
+      border: 2px solid var(--eggplant);
+      background-color: var(--cream);
+      color: var(--eggplant);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 4px 4px 0 var(--berry);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .social-link-btn:hover {
+      background-color: var(--periwinkle);
+      transform: translateY(-2px);
+    }
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .social-left svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--royal-iris);
+    }
+    .social-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(36, 23, 46, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .copy-mini-btn {
+      border: 1.5px solid var(--eggplant);
+      background-color: var(--stone);
+      color: var(--eggplant);
+      border-radius: 9999px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-mini-btn:hover {
+      background-color: var(--berry);
+      color: var(--cream);
+    }
+
+    @keyframes contactPulse {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(240, 138, 180, 0.35); }
+      100% { transform: scale(1); box-shadow: 7px 7px 0 #160D1E; }
+    }
+    .contact-flash {
+      animation: contactPulse 0.85s ease-out 2;
+    }
+
+    /* Ultra-minimal Single-Row Footer */
+    .site-footer {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1.5px solid rgba(228, 219, 251, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--soft-lavender);
+    }
+    .site-footer a {
+      color: var(--dusty-pink);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       15. MODALS (GRAB CV PHOTO & AWARD LIGHTBOX) + TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(36, 23, 46, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      background-color: var(--cream);
+      border: 2.5px solid var(--eggplant);
+      border-radius: 28px;
+      padding: 1.5rem;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 8px 8px 0 var(--berry);
+      color: var(--eggplant);
+    }
+    .modal-photo-frame {
+      background-color: var(--periwinkle);
+      border: var(--ink-border);
+      border-radius: 18px;
+      padding: 0.5rem;
+      margin: 0.9rem 0;
+    }
+    .modal-photo-frame img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 12px;
+      border: 1.5px solid var(--eggplant);
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+    .btn-primary {
+      padding: 0.74rem 0.9rem;
+      border-radius: 9999px;
+      border: var(--ink-border);
+      background-color: var(--eggplant);
+      color: var(--cream);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--berry);
+    }
+    .btn-secondary {
+      padding: 0.74rem 0.9rem;
+      border-radius: 9999px;
+      border: var(--ink-border);
+      background-color: var(--stone);
+      color: var(--eggplant);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #lightbox-modal .modal-card {
+      max-width: 760px;
+    }
+    #lightbox-img {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid var(--eggplant);
+      background-color: var(--eggplant);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 150;
+      background-color: var(--eggplant);
+      color: var(--cream);
+      border: 2px solid var(--cream);
+      box-shadow: 4px 4px 0 var(--berry);
+      border-radius: 9999px;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      white-space: nowrap;
+    }
+    #toast.is-shown {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       CALM FIXED TOP HEADER: NO NAME, LEFT FLOATING BUBBLES, RIGHT TOGGLE
+       ====================================================================== -->
+  <header id="top-header" data-theme="stone">
+    <div class="header-inner">
+      <nav id="bubble-nav" class="bubble-nav" aria-label="Section navigation">
+        <a href="#intro" data-target="intro" data-theme="stone" class="nav-bubble is-active" aria-label="01 Intro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span class="bubble-label">01 Intro</span>
+        </a>
+        <a href="#passions" data-target="passions" data-theme="stone" class="nav-bubble" aria-label="02 Passions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20s-7-4.2-7-9.5a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 5.3-7 9.5-7 9.5z"/></svg>
+          <span class="bubble-label">02 Passions</span>
+        </a>
+        <a href="#education" data-target="education" data-theme="stone" class="nav-bubble" aria-label="03 Education">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 7l10-4 10 4-10 4-10-4z"/><path d="M6 9v6c0 1.6 2.7 3 6 3s6-1.4 6-3V9"/></svg>
+          <span class="bubble-label">03 Education</span>
+        </a>
+        <a href="#experiences" data-target="experiences" data-theme="stone" class="nav-bubble" aria-label="04 Experiences">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg>
+          <span class="bubble-label">04 Experiences</span>
+        </a>
+        <a href="#awards" data-target="awards" data-theme="stone" class="nav-bubble" aria-label="05 Awards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.6 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+          <span class="bubble-label">05 Awards</span>
+        </a>
+        <a href="#recommendations" data-target="recommendations" data-theme="stone" class="nav-bubble" aria-label="06 Recommendations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="bubble-label">06 Recommendations</span>
+        </a>
+        <a href="#interests" data-target="interests" data-theme="stone" class="nav-bubble" aria-label="07 Interests">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 6.3L20.5 12l-6.3 2.7L12 21l-2.2-6.3L3.5 12l6.3-2.7L12 3z"/></svg>
+          <span class="bubble-label">07 Interests</span>
+        </a>
+        <a href="#contact" data-target="contact" data-theme="stone" class="nav-bubble" aria-label="08 Contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span class="bubble-label">08 Contact</span>
+        </a>
+      </nav>
+
+      <div class="mode-switch" role="group" aria-label="Reading mode">
+        <button type="button" id="btn-formal" class="mode-btn is-active-formal" onclick="setMode('formal')">Formal</button>
+        <button type="button" id="btn-personal" class="mode-btn" onclick="setMode('personal')">Personal <span style="color:#F08AB4">✦</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       CONTINUOUS VERTICAL SCROLL-DOWN LINE (NODES 01–08)
+       ====================================================================== -->
+  <aside class="scroll-rail" aria-label="Scroll progress timeline">
+    <div class="scroll-track"></div>
+    <div id="scroll-line-fill"></div>
+    <a href="#intro" data-node="intro" class="scroll-node is-lit" title="01 Intro">01</a>
+    <a href="#passions" data-node="passions" class="scroll-node" title="02 Passions">02</a>
+    <a href="#education" data-node="education" class="scroll-node" title="03 Education">03</a>
+    <a href="#experiences" data-node="experiences" class="scroll-node" title="04 Experiences">04</a>
+    <a href="#awards" data-node="awards" class="scroll-node" title="05 Awards">05</a>
+    <a href="#recommendations" data-node="recommendations" class="scroll-node" title="06 Recommendations">06</a>
+    <a href="#interests" data-node="interests" class="scroll-node" title="07 Interests">07</a>
+    <a href="#contact" data-node="contact" class="scroll-node" title="08 Contact">08</a>
+  </aside>
+
+  <!-- ======================================================================
+       [01] INTRO & QUOTE — SOFT STONE (#F3F1ED)
+       ====================================================================== -->
+  <section id="intro" data-theme="stone" class="ch-stone">
+    <div class="chapter-inner">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-num-pill">
+            <span style="color:#C93B76">01</span>
+            <span>Portfolio & CV</span>
+          </div>
+
+          <h1 class="hero-name" id="hero-name"></h1>
+          <p class="hero-tagline" id="hero-tagline"></p>
+
+          <p class="hero-bio formal-only" id="hero-bio-formal"></p>
+          <p class="hero-bio personal-only" id="hero-bio-personal"></p>
+
+          <div class="hero-actions">
+            <button type="button" class="jump-contact-btn" onclick="jumpToContact()">
+              <span>Contacts</span>
+              <span style="color:#F08AB4">↓</span>
+            </button>
+
+            <!-- Living Auto-Rotating Pink Flower "Grab CV Photo" Badge -->
+            <button type="button" class="flower-badge" onclick="openCvModal()" aria-label="Click here for CV Photo">
+              <span class="flower-hand-label">Click here for CV Photo</span>
+              <svg class="flower-arrow" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 3 C12 10 14 15 14 23 M9 18 L14 24 L19 18"/>
+              </svg>
+              <div class="flower-wrap">
+                <div class="flower-petals-scale">
+                  <svg class="flower-petals-svg" viewBox="0 0 120 120" fill="none">
+                    <path d="M60 4 C68 4 71 14 77 17 C83 20 92 14 97 19 C102 24 96 33 99 39 C102 45 112 48 112 56 C112 64 102 67 99 73 C96 79 102 88 97 93 C92 98 83 92 77 95 C71 98 68 108 60 108 C52 108 49 98 43 95 C37 92 28 98 23 93 C18 88 24 79 21 73 C18 67 8 64 8 56 C8 48 18 45 21 39 C24 33 18 24 23 19 C28 14 37 20 43 17 C49 14 52 4 60 4 Z" fill="#C93B76" stroke="#24172E" stroke-width="3"/>
+                    <circle cx="60" cy="56" r="36" fill="#F08AB4" stroke="#24172E" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  </svg>
+                </div>
+                <div class="flower-center-photo">
+                  <img id="flower-cv-img-1" alt="Thel Nady Zaw CV Photo" />
+                  <div class="flower-hover-dl">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: Frameless 3D Cutout Headshot (1.jpg) over layered purple shapes & warm light -->
+        <div class="hero-3d-stage" id="hero-3d-stage">
+          <div class="hero-3d-scene" id="hero-3d-scene">
+            <div class="hero-warm-light" aria-hidden="true"></div>
+            <svg class="hero-blob-back" id="hero-blob-back" viewBox="0 0 360 440" fill="none" aria-hidden="true">
+              <path d="M62 432 C50 320 84 256 138 240 C102 198 106 108 178 82 C252 56 306 124 286 216 C278 250 306 290 318 432 Z" fill="#5E2FA8"/>
+            </svg>
+            <svg class="hero-blob-mid" id="hero-blob-mid" viewBox="0 0 360 440" fill="none" aria-hidden="true">
+              <path d="M84 432 C78 332 108 272 154 256 C130 218 128 134 190 108 C252 82 292 142 276 224 C270 254 292 294 300 432 Z" fill="#D8DCF8"/>
+              <path d="M236 92 A76 76 0 0 1 304 174" stroke="#E4DBFB" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="56" cy="148" r="4.5" fill="#C93B76"/>
+              <circle cx="72" cy="148" r="4.5" fill="#5E2FA8"/>
+              <circle cx="56" cy="164" r="4.5" fill="#5E2FA8"/>
+              <circle cx="72" cy="164" r="3.5" fill="#F08AB4"/>
+            </svg>
+            <div class="hero-cutout-fg">
+              <canvas id="hero-cutout-canvas" aria-label="Thel Nady Zaw confident portrait"></canvas>
+              <img id="hero-cutout-fallback" alt="Thel Nady Zaw confident portrait" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCULPTED RICH EGGPLANT QUOTE BLOCK (SCROLL-LINKED REVEAL) -->
+      <div class="quote-scrub-shell">
+        <div class="quote-layer-wrap" id="quote-sculpted">
+          <div class="quote-offset-layer" aria-hidden="true"></div>
+          <div class="quote-sculpted">
+            <svg class="quote-starburst" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <path d="M28 3 L32 20 L48 12 L36 26 L53 31 L36 35 L44 50 L29 38 L22 53 L21 36 L5 41 L19 28 L6 17 L23 20 Z" fill="#F08AB4" stroke="#D8DCF8" stroke-width="1.6"/>
+              <circle cx="28" cy="28" r="5" fill="#24172E"/>
+            </svg>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote id="hero-quote-block" style="margin:0;"></blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       QUIET BLENDED TRANSITION MARQUEE RIBBON (01 → 02)
+       ====================================================================== -->
+  <div class="marquee-ribbon" aria-hidden="true">
+    <div class="marquee-velocity" id="marquee-velocity">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       [02] PASSIONS — RICH EGGPLANT (#24172E)
+       ====================================================================== -->
+  <section id="passions" data-theme="eggplant" class="ch-eggplant">
+    <div class="chapter-inner">
+      <div class="sec-kicker">
+        <span class="sec-num">02</span>
+      </div>
+      <h2 class="sec-title">Passions</h2>
+
+      <div class="passions-card">
+        <p class="passions-statement formal-only" id="passions-formal"></p>
+        <p class="passions-statement personal-only" id="passions-personal"></p>
+
+        <div class="passions-toggle-row">
+          <span class="formal-only" style="font-size:0.82rem;color:var(--lavender-mid);font-weight:600;">Reading Formal Perspective</span>
+          <span class="personal-only" style="font-size:0.82rem;color:var(--dusty-pink);font-weight:600;">Reading Personal Perspective ✦</span>
+          <button type="button" class="inline-mode-cue" onclick="toggleMode()">
+            <span class="formal-only">Switch to Personal Note ✦</span>
+            <span class="personal-only">Switch to Formal Version</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       [03] EDUCATION — MUTED PERIWINKLE (#D8DCF8)
+       ====================================================================== -->
+  <section id="education" data-theme="periwinkle" class="ch-periwinkle">
+    <div class="chapter-inner">
+      <div class="sec-kicker">
+        <span class="sec-num">03</span>
+        <!-- Morphing Open-Book SVG Icon -->
+        <span class="morph-icon morph-book" id="morph-book-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path class="book-left" d="M12 6.5C10.2 5.2 7.4 4.8 4 5.5V18.5C7.4 17.8 10.2 18.2 12 19.5V6.5Z"/>
+            <path class="book-right" d="M12 6.5C13.8 5.2 16.6 4.8 20 5.5V18.5C16.6 17.8 13.8 18.2 12 19.5V6.5Z"/>
+          </svg>
+        </span>
+      </div>
+      <h2 class="sec-title">Education</h2>
+      <div class="edu-roadmap" id="edu-roadmap"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       [04] EXPERIENCES — HORIZONTAL SWIPEABLE 3D BUBBLE DECK (SOFT STONE)
+       ====================================================================== -->
+  <section id="experiences" data-theme="stone" class="ch-stone">
+    <div class="chapter-inner">
+      <div class="exp-header-row">
+        <div>
+          <div class="sec-kicker">
+            <span class="sec-num">04</span>
+          </div>
+          <h2 class="sec-title" style="margin-bottom:0;">Experiences</h2>
+        </div>
+
+        <div class="exp-controls">
+          <span class="exp-counter" id="exp-counter">Showing 1–6 of 8</span>
+          <button type="button" class="deck-nav-btn" id="exp-prev" onclick="stepExp(-1)" aria-label="Previous experiences">←</button>
+          <button type="button" class="deck-nav-btn" id="exp-next" onclick="stepExp(1)" aria-label="Next experiences">→</button>
+        </div>
+      </div>
+
+      <div class="exp-viewport" id="exp-viewport">
+        <div class="exp-track" id="exp-track"></div>
+      </div>
+      <div class="exp-dots" id="exp-dots" aria-label="Experience slide indicators"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       [05] AWARDS & HONORS — DIRECTLY VISIBLE PHOTOS (RICH EGGPLANT)
+       ====================================================================== -->
+  <section id="awards" data-theme="eggplant" class="ch-eggplant">
+    <div class="chapter-inner">
+      <div class="sec-kicker">
+        <span class="sec-num">05</span>
+        <!-- Morphing Pulsing Star SVG Icon -->
+        <span class="morph-icon morph-star" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" stroke="#FAF7F2" stroke-width="1.2">
+            <polygon points="12 2 15.1 8.4 22 9.4 17 14.2 18.2 21.1 12 17.8 5.8 21.1 7 14.2 2 9.4 8.9 8.4 12 2"/>
+          </svg>
+        </span>
+      </div>
+      <h2 class="sec-title">Awards & Honors</h2>
+      <div class="awards-grid" id="awards-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       [06] RECOMMENDATIONS — 3D COLORFUL STACKED BUBBLE DECK (PERIWINKLE)
+       ====================================================================== -->
+  <section id="recommendations" data-theme="periwinkle" class="ch-periwinkle">
+    <div class="chapter-inner">
+      <div class="sec-kicker">
+        <span class="sec-num">06</span>
+      </div>
+      <h2 class="sec-title">Recommendations</h2>
+
+      <div class="rec-shell">
+        <div class="rec-stage-row">
+          <button type="button" class="deck-nav-btn" onclick="stepRec(-1)" aria-label="Previous recommendation">←</button>
+          <div class="rec-deck" id="rec-deck"></div>
+          <button type="button" class="deck-nav-btn" onclick="stepRec(1)" aria-label="Next recommendation">→</button>
+        </div>
+        <div class="rec-dots" id="rec-dots" aria-label="Recommendation indicators"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       [07] INTERESTS — AUTO-DRIFTING STUDIO STICKERS (SOFT STONE)
+       ====================================================================== -->
+  <section id="interests" data-theme="stone" class="ch-stone">
+    <div class="chapter-inner">
+      <div class="sec-kicker">
+        <span class="sec-num">07</span>
+      </div>
+      <h2 class="sec-title">Interests</h2>
+      <div class="sticker-cloud" id="sticker-cloud"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       [08] CONTACT — CLEAN FORM-FREE HUB (RICH EGGPLANT)
+       ====================================================================== -->
+  <section id="contact" data-theme="eggplant" class="ch-eggplant" style="padding-bottom: 2.5rem;">
+    <div class="chapter-inner">
+      <div class="sec-kicker">
+        <span class="sec-num">08</span>
+      </div>
+      <h2 class="sec-title" id="contact-heading">Hello</h2>
+
+      <div class="contact-layout" id="contact-card">
+        <div class="contact-flower-hub">
+          <button type="button" class="flower-badge" onclick="openCvModal()" aria-label="Grab CV Photo">
+            <span class="flower-hand-label">Grab CV Photo</span>
+            <svg class="flower-arrow" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 3 C12 10 14 15 14 23 M9 18 L14 24 L19 18"/>
+            </svg>
+            <div class="flower-wrap">
+              <div class="flower-petals-scale">
+                <svg class="flower-petals-svg" viewBox="0 0 120 120" fill="none">
+                  <path d="M60 4 C68 4 71 14 77 17 C83 20 92 14 97 19 C102 24 96 33 99 39 C102 45 112 48 112 56 C112 64 102 67 99 73 C96 79 102 88 97 93 C92 98 83 92 77 95 C71 98 68 108 60 108 C52 108 49 98 43 95 C37 92 28 98 23 93 C18 88 24 79 21 73 C18 67 8 64 8 56 C8 48 18 45 21 39 C24 33 18 24 23 19 C28 14 37 20 43 17 C49 14 52 4 60 4 Z" fill="#C93B76" stroke="#FAF7F2" stroke-width="2.6"/>
+                  <circle cx="60" cy="56" r="36" fill="#F08AB4" stroke="#24172E" stroke-width="1.5" stroke-dasharray="4 4"/>
+                </svg>
+              </div>
+              <div class="flower-center-photo">
+                <img id="flower-cv-img-2" alt="Thel Nady Zaw CV Photo" />
+                <div class="flower-hover-dl">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div>
+          <p class="contact-invite" id="contact-invite"></p>
+          <div class="socials-grid" id="socials-grid"></div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>© Thel Nady Zaw</span>
+        <a href="#intro">Back to top ↑</a>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       GRAB CV PHOTO MODAL
+       ====================================================================== -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+        <h3 id="cv-modal-title" style="font-family:var(--font-serif);font-size:1.55rem;margin:0;color:var(--eggplant);">CV Photo</h3>
+        <button type="button" onclick="closeCvModal()" style="width:36px;height:36px;border-radius:9999px;border:2px solid var(--eggplant);background:var(--stone);font-weight:700;cursor:pointer;" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-photo-frame">
+        <img id="cv-modal-img" alt="Thel Nady Zaw Formal CV Photo" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" onclick="downloadCvPhoto()">↓ Download Photo</button>
+        <button type="button" class="btn-secondary" onclick="copyCvPhoto()">⧉ Copy Image</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       AWARD PHOTO LIGHTBOX MODAL
+       ====================================================================== -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:0.85rem;">
+        <h3 id="lightbox-caption" style="font-family:var(--font-serif);font-size:1.25rem;margin:0;color:var(--eggplant);"></h3>
+        <button type="button" onclick="closeLightbox()" style="width:36px;height:36px;border-radius:9999px;border:2px solid var(--eggplant);background:var(--stone);font-weight:700;cursor:pointer;" aria-label="Close lightbox">✕</button>
+      </div>
+      <img id="lightbox-img" alt="Award full view" />
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       EDITABLE CV DATA + APPLICATION LOGIC
+       ====================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CV_DATA — EDIT YOUR PERSONAL CONTENT & PHOTO PATHS HERE ANYTIME!
+     * You never need to touch CSS or layout code to update text, add an award,
+     * add a new experience card, or swap a photo filename.
+     * =========================================================================
+     */
+    const CV_DATA = {
+      profile: {
+        firstName: 'Thel Nady',
+        lastName: 'Zaw',
+        tagline: 'Law Student · Aspiring Diplomat · Social Impact Enthusiast',
+        bioFormal: "I aspire to make a meaningful difference by empowering young people, promoting safe and healthy communities, using law to protect people's rights, and making technology and AI more accessible and beneficial to society.",
+        bioPersonal: "Honestly? I'm just someone who gets excited about seeing young people discover what they're capable of, finding ways to make communities safer, believing that everyone deserves to have their rights heard, and exploring how AI and technology can make life a little better for everyone, no matter their background.",
+        heroCutoutPhoto: '1.jpg',
+        cvFormalPhoto: '2.jpg',
+        quoteLines: [
+          'Dream beyond the <span class="quote-highlight">table you\'re given</span>,',
+          'make <span class="quote-highlight">room for others</span>,',
+          'and leave every table <span class="quote-highlight">more welcoming</span> to those who have yet to find their seat.'
+        ],
+        marqueeText: 'Thel Nady Zaw — You will never regret your choice'
+      },
+
+      passions: {
+        formal: "I am drawn to the power of <em>diplomacy</em> to bring different voices, perspectives, and nations to the same table. My dream is to become a diplomat who makes that table more inclusive, where understanding leads to cooperation and <em>cooperation creates change</em>.",
+        personal: "I’ve always treasured the people and friendships in my life that have opened my mind to new perspectives and dreams I never knew I could have. I believe the same is true for nations. For a country like <em>Myanmar</em>, meaningful relationships with the world can open doors to unimaginable opportunities. <em>And I WANT TO MAKE THAT POSSIBLE.</em>"
+      },
+
+      education: [
+        {
+          institution: 'University of Yangon | Yangon, Myanmar',
+          program: 'Bachelor of Laws (LL.B.) – Year 2, Semester 1',
+          expected: 'Expected Graduation: 2031',
+          marginNote: "Couldn't be happier to have had the opportunity to learn about International Relations and the ASEAN Legal Framework as well!"
+        },
+        {
+          institution: 'Diploma in International Law',
+          program: 'International Law Studies',
+          expected: 'Expected Graduation: 2027',
+          marginNote: 'Bubble tea always lightens my mood for this weekend class.'
+        }
+      ],
+
+ experiences: [
+        {
+          num: '01',
+          photo: '3.jpg',
+          isLogo: false,
+          title: 'YICMG 2026',
+          role: 'Project Leader · Youth Innovation Competition',
+          meta: '121+ Teams · July 2026',
+          backTheme: 'back-eggplant',
+          details: "Youth Innovation Competition on Lancang-Mekong Region's Governance and Development (July 2026). EqualFarm Project Leader — Won First Prize and The Most Creative Team Award. GreenLink Team Leader — Won First Prize and The Best Transnational Team Award."
+        },
+        {
+          num: '02',
+          photo: '9.PNG',
+          isLogo: false,
+          title: '6th ASEAN–Russia Youth Summit',
+          role: 'Youth Delegate',
+          meta: 'October 21–25, 2026',
+          backTheme: 'back-periwinkle',
+          details: 'Participated in the 6th ASEAN–Russia Youth Summit (October 21–25, 2026) at the Far Eastern Federal University campus in Vladivostok, Russia.'
+        },
+        {
+          num: '03',
+          photo: '4.JPG',
+          isLogo: false,
+          title: 'SkillBloom Academy',
+          role: 'Founder & Educator',
+          meta: '2024 – Present',
+          backTheme: 'back-eggplant',
+          details: 'Provided free IT and AI courses to 100+ adults and AI safety and public speaking courses to 50+ children. Collaborated with PhD-level educators and United Youth Association of Burma, a youth-led nonprofit.'
+        },
+        {
+          num: '04',
+          photo: '5.JPG',
+          isLogo: false,
+          title: 'Red Cross Myanmar',
+          role: 'Member & Volunteer',
+          meta: '2025 – Present',
+          backTheme: 'back-periwinkle',
+          details: 'Served as an assistant coach in Red Cross training programmes at 4 high schools and 7 universities, and actively participated in community volunteering.'
+        },
+        {
+          num: '05',
+          photo: '8.jpg',
+          isLogo: false,
+          title: 'Lancang-Mekong Youth Declaration',
+          role: 'Youth Representative',
+          meta: 'July 2026',
+          backTheme: 'back-eggplant',
+          details: 'Invited to discuss with 6 ASEAN & Lancang-Mekong representatives and read the Lancang-Mekong Youth Declaration on stage in Wuhan, China.'
+        },
+        {
+          num: '06',
+          photo: '7.PNG',
+          isLogo: true,
+          title: 'Record Of Law',
+          role: 'Legal Research Internship',
+          meta: '2026',
+          backTheme: 'back-periwinkle',
+          details: 'Worked on Legal Articles and Case Summaries during my legal research internship at Record Of Law.'
+        },
+        {
+          num: '07',
+          photo: '6.PNG',
+          isLogo: true,
+          title: 'Equora',
+          role: 'Myanmar Representative · Youth-Led INGO for Healthcare Accessibility',
+          meta: '2026 – Present',
+          backTheme: 'back-eggplant',
+          details: 'Representing Myanmar at Equora, an international youth-led nonprofit for healthcare accessibility, working together with youths from 11 countries.'
+        },
+        {
+          num: '08',
+          photo: '13.jpg',
+          isLogo: false,
+          title: 'Yangon Region Young Entrepreneur Association (YRYEA)',
+          role: 'Active Member',
+          meta: '2025 – Present',
+          backTheme: 'back-periwinkle',
+          details: 'Collaborating with young changemakers and emerging entrepreneurs across the Yangon Region through workshops, community initiatives, and youth programs.'
+        }
+      ],
+      awards: [
+        {
+          photo: '12.JPG',
+          objPos: 'center top',
+          year: '2026',
+          title: 'First Prize & Most Creative Team Award (EqualFarm Project)',
+          issuer: "Youth Innovation Competition on Lancang-Mekong Region's Governance and Development (YICMG)"
+        },
+        {
+          photo: '10.JPG',
+          objPos: 'center center',
+          year: '2026',
+          title: 'Regional Outstanding Youth Award (Yangon Region)',
+          issuer: 'Ministry of Youth Affairs · International Youth Day 2026'
+        },
+        {
+          photo: '11.jpg',
+          objPos: 'center center',
+          year: '2026',
+          title: 'Outstanding Student Award',
+          issuer: 'Department of Law, University of Yangon'
+        }
+      ],
+
+      recommendations: [
+        {
+          bg: '#24172E', ink: '#FAF7F2', nameColor: '#E4DBFB', badgeBg: '#F08AB4', badgeInk: '#24172E',
+          tag: '01 · University Leadership',
+          author: 'Pro-Rector, Dr. Ohn Mar Khin',
+          role: 'Pha-An University',
+          quote: '“Thel has a genuine passion for learning and a remarkable willingness to turn her ideas into action. I have been impressed by the way she takes initiative and uses her opportunities to contribute to others. I believe she has a bright future ahead and will continue to make a meaningful difference wherever her journey takes her.”'
+        },
+        {
+          bg: '#F7D8E5', ink: '#24172E', nameColor: '#5E2FA8', badgeBg: '#24172E', badgeInk: '#FAF7F2',
+          tag: '02 · Department of Law',
+          author: 'Dr. Thwin Pa Pa',
+          role: 'Head - Professor, Department of Law, University of Yangon',
+          quote: '“One thing I appreciate about Thel is that she never keeps opportunities to herself. She is always eager to share what she learns with her fellow students and encourage them to get involved. I have seen her take an active role in university activities and proudly represent our institution in international programs. It is especially rewarding to see a student make the most of her university experience while also helping others make the most of theirs. I am proud to see her grow and contribute to our university community.”'
+        },
+        {
+          bg: '#E4DBFB', ink: '#24172E', nameColor: '#5E2FA8', badgeBg: '#C93B76', badgeInk: '#FAF7F2',
+          tag: '03 · Educator',
+          author: 'Tr. Mei',
+          role: 'Ivy English School',
+          quote: '“Teaching Thel has been a pleasure because she brings genuine excitement to the learning process. She is often among the first to engage in classroom discussions and is always willing to participate in activities that challenge her to learn something new. I particularly enjoy her curiosity and the way she makes the most of opportunities to improve herself. Her enthusiasm is something I have always appreciated as her teacher.”'
+        }
+      ],
+
+      interests: [
+        {
+          label: 'International Relations & Diplomacy',
+          bg: '#FAF7F2', ink: '#24172E', rot: '-1.8deg',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>`
+        },
+        {
+          label: 'Maritime Law',
+          bg: '#D8DCF8', ink: '#24172E', rot: '1.5deg',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 12h14M5 15a7 7 0 0 0 14 0"/></svg>`
+        },
+        {
+          label: 'Learning Foreign Languages',
+          bg: '#F7D8E5', ink: '#24172E', rot: '-1.2deg',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 2.5 7 6 9M11 5c-.5 3.5-2.5 6.5-6 8.5M14 20l3.5-9 3.5 9M15.2 17h4.6"/></svg>`
+        },
+        {
+          label: 'Public Speaking & Debating',
+          bg: '#24172E', ink: '#FAF7F2', rot: '1.8deg',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>`
+        },
+        {
+          label: 'Music (Clarinet)',
+          bg: '#E4DBFB', ink: '#24172E', rot: '-1.6deg',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
+        },
+        {
+          label: 'AI & Emerging Technology',
+          bg: '#FAF7F2', ink: '#24172E', rot: '1.2deg',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`
+        }
+      ],
+
+      contact: {
+        heading: 'Hello',
+        invite: "I bring my own stories, but I'm always looking forward to the ones I'll hear next. I can't wait to meet the people who will challenge the way I see the world.",
+        links: [
+          {
+            label: 'LinkedIn',
+            sub: 'Thel Nady Zaw',
+            href: 'https://www.linkedin.com/in/thel-nady-zaw-988b7b36b?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
+            type: 'link',
+            icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H3.5V20h3V9.5zM5 4a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 5 4zm15 10.2c0-3-1.6-4.7-4.1-4.7-1.5 0-2.5.8-2.9 1.5V9.5H10V20h3v-5.7c0-1.5.7-2.4 2-2.4 1.2 0 2 .9 2 2.4V20h3v-5.8z"/></svg>`
+          },
+          {
+            label: 'Facebook',
+            sub: 'Connect on Facebook',
+            href: 'https://www.facebook.com/share/1d1XzShLoZ/?mibextid=wwXIfr',
+            type: 'link',
+            icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>`
+          },
+          {
+            label: 'WhatsApp',
+            sub: 'Message on WhatsApp',
+            href: 'https://wa.me/959458547299?s=p',
+            type: 'link',
+            icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M9.5 9.2c.2-.5.6-.6 1-.5l.8.3c.4.2.5.6.3 1l-.4.7c.7 1 1.6 1.8 2.6 2.3l.7-.5c.4-.2.8-.1 1 .3l.3.8c.1.4 0 .8-.5 1-.9.4-2.1.2-3.4-.6-1.4-.9-2.5-2-3.2-3.3-.6-1.1-.7-2.2-.2-2.9z"/></svg>`
+          },
+          {
+            label: 'WeChat',
+            sub: 'ID: thel_nady',
+            copyValue: 'thel_nady',
+            type: 'copy',
+            icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 15.5c-3.6 0-6.5-2.3-6.5-5.2S5.9 5 9.5 5s6.5 2.3 6.5 5.3c0 1.2-.5 2.4-1.4 3.3l.6 2.1-2.2-.8c-1.1.4-2.3.6-3.5.6z"/><path d="M15.8 11.2c2.9.2 5.2 2 5.2 4.3 0 1-.4 1.9-1.1 2.7l.5 1.8-1.9-.7c-.8.3-1.7.4-2.6.4-2.6 0-4.8-1.4-5.2-3.3"/></svg>`
+          },
+          {
+            label: 'Email',
+            sub: 'thelnady69@gmail.com',
+            href: 'mailto:thelnady69@gmail.com',
+            copyValue: 'thelnady69@gmail.com',
+            type: 'email',
+            icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       UTILITIES: TOAST, CLIPBOARD, FORMAL/PERSONAL MODE
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-shown'), 2400);
+    }
+
+    function copyText(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label ? `Copied ${label}: ${text}` : `Copied: ${text}`);
+      } catch (e) {
+        showToast(text);
+      }
+    }
+
+    function setMode(mode) {
+      const isP = mode === 'personal';
+      document.body.classList.toggle('personal-mode', isP);
+      document.getElementById('btn-formal').classList.toggle('is-active-formal', !isP);
+      document.getElementById('btn-personal').classList.toggle('is-active-personal', isP);
+      showToast(isP ? 'Personal mode: warm stories & notes active ✦' : 'Formal CV mode active');
+    }
+
+    function toggleMode() {
+      setMode(document.body.classList.contains('personal-mode') ? 'formal' : 'personal');
+    }
+
+    function jumpToContact() {
+      const sec = document.getElementById('contact');
+      const card = document.getElementById('contact-card');
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        card.classList.remove('contact-flash');
+        void card.offsetWidth;
+        card.classList.add('contact-flash');
+      }, 550);
+    }
+
+    /* =========================================================================
+       SMART CANVAS EDGE FLOOD-FILL CUTOUT FOR 1.jpg (REMOVES BLACK BACKGROUND)
+       ========================================================================= */
+    function initHeroCutout() {
+      const canvas = document.getElementById('hero-cutout-canvas');
+      const fallback = document.getElementById('hero-cutout-fallback');
+      fallback.src = CV_DATA.profile.heroCutoutPhoto;
+
+      const img = new Image();
+      if (window.location.protocol !== 'file:') {
+        img.crossOrigin = 'anonymous';
+      }
+      img.onload = () => {
+        try {
+          const maxW = 720;
+          const scale = Math.min(1, maxW / img.naturalWidth);
+          const w = Math.round(img.naturalWidth * scale);
+          const h = Math.round(img.naturalHeight * scale);
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          const visited = new Uint8Array(w * h);
+          const removed = new Uint8Array(w * h);
+          const queue = new Int32Array(w * h);
+          let head = 0, tail = 0;
+
+          const isNearBlack = (idx) => {
+            const p = idx * 4;
+            return d[p] < 28 && d[p + 1] < 28 && d[p + 2] < 28;
+          };
+
+          const enqueue = (x, y) => {
+            const idx = y * w + x;
+            if (!visited[idx] && isNearBlack(idx)) {
+              visited[idx] = 1;
+              queue[tail++] = idx;
+            }
+          };
+
+          // Seed flood-fill from all 4 outer borders
+          for (let x = 0; x < w; x++) {
+            enqueue(x, 0);
+            enqueue(x, h - 1);
+          }
+          for (let y = 0; y < h; y++) {
+            enqueue(0, y);
+            enqueue(w - 1, y);
+          }
+
+          while (head < tail) {
+            const idx = queue[head++];
+            removed[idx] = 1;
+            d[idx * 4 + 3] = 0;
+            const x = idx % w;
+            const y = (idx - x) / w;
+            if (x > 0) enqueue(x - 1, y);
+            if (x < w - 1) enqueue(x + 1, y);
+            if (y > 0) enqueue(x, y - 1);
+            if (y < h - 1) enqueue(x, y + 1);
+          }
+
+          // Soft 1px edge feathering on boundary pixels adjacent to removed background
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = y * w + x;
+              if (!removed[idx]) {
+                const touchesBg = removed[idx - 1] || removed[idx + 1] || removed[idx - w] || removed[idx + w];
+                if (touchesBg) {
+                  const p = idx * 4;
+                  const lum = (d[p] + d[p + 1] + d[p + 2]) / 3;
+                  if (lum < 48) {
+                    d[p + 3] = Math.round((lum / 48) * 190);
+                  }
+                }
+              }
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+        } catch (err) {
+          // Graceful fallback if local file:// blocks getImageData
+          canvas.style.display = 'none';
+          fallback.style.display = 'block';
+        }
+      };
+      img.onerror = () => {
+        canvas.style.display = 'none';
+        fallback.style.display = 'block';
+      };
+      img.src = CV_DATA.profile.heroCutoutPhoto;
+    }
+
+    /* =========================================================================
+       RENDER ALL SECTIONS FROM CV_DATA
+       ========================================================================= */
+    function renderPage() {
+      const P = CV_DATA.profile;
+      document.getElementById('hero-name').innerHTML = `${P.firstName} <span>${P.lastName}</span>`;
+      document.getElementById('hero-tagline').textContent = P.tagline;
+      document.getElementById('hero-bio-formal').textContent = P.bioFormal;
+      document.getElementById('hero-bio-personal').textContent = P.bioPersonal;
+
+      document.getElementById('flower-cv-img-1').src = P.cvFormalPhoto;
+      document.getElementById('flower-cv-img-2').src = P.cvFormalPhoto;
+      document.getElementById('cv-modal-img').src = P.cvFormalPhoto;
+
+      document.getElementById('hero-quote-block').innerHTML = P.quoteLines
+        .map((line, idx) => `<span class="quote-line" data-qline="${idx}">${line}</span>`)
+        .join('');
+
+      // Quiet Seamless Marquee
+      const mGroup = Array(4).fill(`<span class="marquee-item">${P.marqueeText}</span><span class="marquee-dot">✦</span>`).join('');
+      document.getElementById('marquee-track').innerHTML = `<div class="marquee-group">${mGroup}</div><div class="marquee-group" aria-hidden="true">${mGroup}</div>`;
+
+      // 02 Passions
+      document.getElementById('passions-formal').innerHTML = CV_DATA.passions.formal;
+      document.getElementById('passions-personal').innerHTML = CV_DATA.passions.personal;
+
+      // 03 Education Roadmap
+      document.getElementById('edu-roadmap').innerHTML = CV_DATA.education.map((ed, i) => `
+        <article class="edu-box">
+          <div>
+            <span class="edu-year-pill">${ed.expected}</span>
+            <h3 class="edu-degree">${ed.institution}</h3>
+            <p class="edu-school">${ed.program}</p>
+          </div>
+          <div class="edu-margin-box personal-only">
+            <p class="hand-note" style="margin:0;">✎ ${ed.marginNote}</p>
+          </div>
+        </article>
+        ${i < CV_DATA.education.length - 1 ? `
+          <div class="edu-arrow" aria-hidden="true">
+            <svg class="edu-arrow-svg-desktop" width="40" height="28" viewBox="0 0 40 28" fill="none">
+              <path d="M2 14 H34 M26 6 L35 14 L26 22" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="edu-arrow-svg-mobile" width="28" height="34" viewBox="0 0 28 34" fill="none">
+              <path d="M14 2 V28 M6 20 L14 29 L22 20" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        ` : ''}
+      `).join('');
+
+      // 04 Experiences Horizontal Swipeable Bubble Flip Deck
+      document.getElementById('exp-track').innerHTML = CV_DATA.experiences.map(ex => {
+        const isDark = ex.backTheme === 'back-eggplant';
+        const titleColor = isDark ? '#E4DBFB' : '#24172E';
+        const textColor = isDark ? 'rgba(250,247,242,0.92)' : 'rgba(36,23,46,0.9)';
+        const backPillBg = isDark ? '#C93B76' : '#24172E';
+        return `
+        <div class="exp-slide">
+          <div class="postcard" tabindex="0" role="button" aria-label="Flip ${ex.title} card" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}">
+            <div class="postcard-inner">
+              <div class="postcard-face postcard-front">
+                <div class="pc-img-box ${ex.isLogo ? 'is-logo' : ''}">
+<img src="${ex.photo}" alt="${ex.title}" loading="lazy" onerror="const exts=['.jpg','.JPG','.jpeg','.JPEG','.png','.PNG']; const i=Number(this.dataset.try||0); if(i<exts.length){ this.dataset.try=i+1; this.src=this.src.replace(/\.[^.]+$/, exts[i]); }" />
+                  <span class="pc-num-badge">${ex.num}</span>
+                  <span class="pc-meta-pill">${ex.meta}</span>
+                </div>
+                <div class="pc-meta">
+                  <h3 class="pc-role">${ex.title}</h3>
+                  <p class="pc-org">${ex.role}</p>
+                  <div class="pc-bottom-row">
+                    <span class="pc-flip-stamp">Click to Flip ↻</span>
+                  </div>
+                </div>
+              </div>
+              <div class="postcard-face postcard-back ${ex.backTheme}">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.9rem;">
+                    <span style="font-size:0.74rem;font-weight:800;padding:0.25rem 0.7rem;border-radius:9999px;background:${isDark ? '#F08AB4' : '#C93B76'};color:${isDark ? '#24172E' : '#FAF7F2'};border:2px solid #24172E;">${ex.meta}</span>
+                    <span class="pc-flip-stamp" style="background:${backPillBg};color:#FAF7F2;">Flip Back ↺</span>
+                  </div>
+                  <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:${titleColor};margin:0 0 0.65rem;">${ex.title}</h3>
+                  <p style="margin:0;font-size:0.9rem;line-height:1.62;color:${textColor};">${ex.details}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      // 05 Awards (directly visible photos + lightbox zoom)
+      document.getElementById('awards-grid').innerHTML = CV_DATA.awards.map((a, idx) => `
+        <article class="award-card">
+          <button type="button" class="award-photo-btn" onclick="openLightbox(${idx})" aria-label="View full award photo: ${a.title}">
+            <img src="${a.photo}" alt="${a.title}" style="object-position:${a.objPos};" loading="lazy" />
+            <span class="award-year-tag">${a.year}</span>
+          </button>
+          <div class="award-body">
+            <div>
+              <h3 class="award-title">${a.title}</h3>
+              <p class="award-issuer">${a.issuer}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // 06 Recommendations 3D Stacked Colorful Bubble Deck
+      document.getElementById('rec-deck').innerHTML = CV_DATA.recommendations.map((r, i) => `
+        <article class="rec-bubble-card" style="background-color:${r.bg};color:${r.ink};" onclick="onRecCardClick(${i})" tabindex="0" role="button" aria-label="Recommendation from ${r.author}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onRecCardClick(${i});}">
+          <div>
+            <span style="display:inline-block;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;padding:0.28rem 0.78rem;border-radius:9999px;background-color:${r.badgeBg};color:${r.badgeInk};">${r.tag}</span>
+            <p class="rec-quote-text">${r.quote}</p>
+          </div>
+          <div style="border-top:1.5px solid rgba(120,100,140,0.28);padding-top:0.85rem;">
+            <p class="rec-author-name" style="color:${r.nameColor};">${r.author}</p>
+            <p class="rec-author-role">${r.role}</p>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('rec-dots').innerHTML = CV_DATA.recommendations.map((r, i) => `
+        <button type="button" class="rec-dot ${i === 0 ? 'is-active' : ''}" style="background-color:${r.bg};" onclick="setRec(${i})" aria-label="Show recommendation ${i + 1}"></button>
+      `).join('');
+
+      // 07 Interests Studio Stickers
+      document.getElementById('sticker-cloud').innerHTML = CV_DATA.interests.map(st => `
+        <div class="sticker-pill" style="background-color:${st.bg};color:${st.ink};--r:${st.rot};">
+          ${st.icon}
+          <span>${st.label}</span>
+        </div>
+      `).join('');
+
+      // 08 Contact
+      document.getElementById('contact-heading').textContent = CV_DATA.contact.heading;
+      document.getElementById('contact-invite').textContent = CV_DATA.contact.invite;
+      document.getElementById('socials-grid').innerHTML = CV_DATA.contact.links.map(item => {
+        if (item.type === 'copy') {
+          return `
+          <button type="button" class="social-link-btn" onclick="copyText('${item.copyValue}', '${item.label}')">
+            <span class="social-left">${item.icon}<span>${item.label}<span class="social-sub">${item.sub}</span></span></span>
+            <span class="copy-mini-btn">Copy</span>
+          </button>`;
+        }
+        if (item.type === 'email') {
+          return `
+          <div class="social-link-btn" style="cursor:default;">
+            <a href="${item.href}" class="social-left" style="text-decoration:none;color:inherit;flex:1;">
+              ${item.icon}<span>${item.label}<span class="social-sub">${item.sub}</span></span>
+            </a>
+            <button type="button" class="copy-mini-btn" onclick="copyText('${item.copyValue}', 'Email')" aria-label="Copy email address">Copy</button>
+          </div>`;
+        }
+        return `
+        <a href="${item.href}" target="_blank" rel="noopener noreferrer" class="social-link-btn">
+          <span class="social-left">${item.icon}<span>${item.label}<span class="social-sub">${item.sub}</span></span></span>
+          <span style="font-size:0.85rem;color:var(--berry);">↗</span>
+        </a>`;
+      }).join('');
+    }
+
+    /* =========================================================================
+       EXPERIENCE DECK PAGINATION (6 PER PAGE ON LAPTOP/DESKTOP, 3 ON PHONE)
+       ========================================================================= */
+    let expPage = 0;
+    function getExpPerPage() {
+      return window.innerWidth >= 768 ? 6 : 3;
+    }
+    function updateExpDeck() {
+      const total = CV_DATA.experiences.length;
+      const perPage = getExpPerPage();
+      const totalPages = Math.ceil(total / perPage);
+      expPage = Math.min(Math.max(0, expPage), totalPages - 1);
+
+      const startIdx = expPage * perPage;
+      const endIdx = Math.min(total, startIdx + perPage);
+
+      const slides = document.querySelectorAll('#exp-track .exp-slide');
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('is-hidden', idx < startIdx || idx >= endIdx);
+      });
+
+      document.getElementById('exp-counter').textContent = `Showing ${startIdx + 1}–${endIdx} of ${total}`;
+      document.getElementById('exp-prev').disabled = expPage === 0;
+      document.getElementById('exp-next').disabled = expPage >= totalPages - 1;
+
+      const dotsWrap = document.getElementById('exp-dots');
+      dotsWrap.innerHTML = Array.from({ length: totalPages }, (_, i) =>
+        `<button type="button" class="exp-dot ${i === expPage ? 'is-active' : ''}" onclick="setExp(${i})" aria-label="Page ${i + 1}"></button>`
+      ).join('');
+    }
+    function stepExp(dir) {
+      expPage += dir;
+      updateExpDeck();
+    }
+    function setExp(i) {
+      expPage = i;
+      updateExpDeck();
+    }
+
+    /* =========================================================================
+       3D COLORFUL RECOMMENDATION STACK LOGIC
+       ========================================================================= */
+    let activeRec = 0;
+    function layoutRecs() {
+      const cards = document.querySelectorAll('.rec-bubble-card');
+      const dots = document.querySelectorAll('.rec-dot');
+      const total = cards.length;
+      cards.forEach((card, i) => {
+        const offset = (i - activeRec + total) % total;
+        card.style.zIndex = total - offset;
+        if (offset === 0) {
+          card.style.transform = 'translate3d(0px, 0px, 0) scale(1) rotate(0deg)';
+          card.style.opacity = '1';
+          card.style.boxShadow = '6px 6px 0 #24172E';
+        } else {
+          const x = offset * 24;
+          const y = offset * -10;
+          const scale = 1 - offset * 0.05;
+          const rot = offset % 2 === 1 ? 2.2 : -1.8;
+          card.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale}) rotate(${rot}deg)`;
+          card.style.opacity = String(Math.max(0.7, 1 - offset * 0.12));
+          card.style.boxShadow = '4px 4px 0 #24172E';
+        }
+      });
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === activeRec));
+    }
+    function setRec(i) {
+      const total = CV_DATA.recommendations.length;
+      activeRec = (i + total) % total;
+      layoutRecs();
+    }
+    function stepRec(dir) { setRec(activeRec + dir); }
+    function onRecCardClick(i) {
+      if (i === activeRec) stepRec(1);
+      else setRec(i);
+    }
+
+    /* =========================================================================
+       GRAB CV PHOTO MODAL (DOWNLOAD + COPY) & AWARD LIGHTBOX
+       ========================================================================= */
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCvModal() {
+      document.getElementById('cv-modal').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    async function downloadCvPhoto() {
+      const fileName = 'Thel_Nady_Zaw_CV_Photo.jpg';
+      const triggerDownload = (url, revoke) => {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (revoke) setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Downloading ${fileName}`);
+      };
+
+      try {
+        const res = await fetch(CV_DATA.profile.cvFormalPhoto);
+        if (!res.ok) throw new Error('Fetch failed');
+        const blob = await res.blob();
+        triggerDownload(URL.createObjectURL(blob), true);
+        return;
+      } catch (e) {
+        // Fallback to canvas export (works when image is already loaded)
+        try {
+          const img = document.getElementById('cv-modal-img');
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth || 800;
+          c.height = img.naturalHeight || 1000;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob((blob) => {
+            if (blob) {
+              triggerDownload(URL.createObjectURL(blob), true);
+            } else {
+              triggerDownload(CV_DATA.profile.cvFormalPhoto, false);
+            }
+          }, 'image/jpeg', 0.95);
+        } catch (err) {
+          triggerDownload(CV_DATA.profile.cvFormalPhoto, false);
+        }
+      }
+    }
+    function copyCvPhoto() {
+      try {
+        const img = document.getElementById('cv-modal-img');
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth || 800;
+        c.height = img.naturalHeight || 1000;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        if (navigator.clipboard && window.ClipboardItem) {
+          c.toBlob(async (blob) => {
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+              showToast('CV Photo copied to clipboard!');
+            } catch (e) {
+              showToast('Use Download Photo on this browser');
+            }
+          }, 'image/png');
+        } else {
+          showToast('Use Download Photo on this browser');
+        }
+      } catch (e) {
+        showToast('Use Download Photo on this browser');
+      }
+    }
+
+    function openLightbox(idx) {
+      const a = CV_DATA.awards[idx];
+      document.getElementById('lightbox-caption').textContent = a.title;
+      document.getElementById('lightbox-img').src = a.photo;
+      document.getElementById('lightbox-modal').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    /* =========================================================================
+       SCROLL-LINKED ANIMATIONS (rAF): LINE, QUOTE SCRUB, MARQUEE SKEW
+       ========================================================================= */
+    let lastScrollY = window.scrollY;
+    let scrollTicking = false;
+    function updateScrollEffects() {
+      const sy = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (sy / docH) * 100)) : 0;
+
+      const fill = document.getElementById('scroll-line-fill');
+      if (fill) fill.style.height = `calc(${pct}% - 8px)`;
+
+      // Sculpted Rich Eggplant quote progressive sweep & line reveal
+      const qBox = document.getElementById('quote-sculpted');
+      if (qBox) {
+        const rect = qBox.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const raw = (vh - rect.top) / (vh * 0.65);
+        const p = Math.min(1, Math.max(0, raw));
+        qBox.style.transform = `translate3d(${((1 - p) * 85).toFixed(1)}px, 0, 0)`;
+        qBox.style.opacity = String((0.32 + p * 0.68).toFixed(2));
+
+        document.querySelectorAll('.quote-line').forEach((line, idx) => {
+          const lp = Math.min(1, Math.max(0, (p - idx * 0.2) / 0.45));
+          line.style.opacity = String((0.18 + lp * 0.82).toFixed(2));
+          line.style.transform = `translate3d(${((1 - lp) * 24).toFixed(1)}px, 0, 0)`;
+        });
+      }
+
+      // Subtle marquee scroll-velocity skew
+      const delta = sy - lastScrollY;
+      lastScrollY = sy;
+      const mVel = document.getElementById('marquee-velocity');
+      if (mVel) {
+        const skew = Math.max(-5, Math.min(5, delta * 0.16));
+        mVel.style.transform = `skewX(${skew.toFixed(2)}deg)`;
+      }
+      scrollTicking = false;
+    }
+
+    /* =========================================================================
+       BOOT ON DOM READY
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPage();
+      initHeroCutout();
+      updateExpDeck();
+      layoutRecs();
+      updateScrollEffects();
+
+      window.addEventListener('resize', updateExpDeck);
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          requestAnimationFrame(updateScrollEffects);
+          scrollTicking = true;
+        }
+      }, { passive: true });
+
+      // Touch swipe for Experience horizontal deck
+      const expViewport = document.getElementById('exp-viewport');
+      let touchStartX = 0;
+      expViewport.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      expViewport.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) stepExp(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // 3D Hero mouse parallax
+      const stage = document.getElementById('hero-3d-stage');
+      const scene = document.getElementById('hero-3d-scene');
+      if (stage && scene) {
+        stage.addEventListener('mousemove', (e) => {
+          const r = stage.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          scene.style.transform = `rotateY(${px * 14}deg) rotateX(${-py * 10}deg)`;
+        });
+        stage.addEventListener('mouseleave', () => { scene.style.transform = ''; });
+      }
+
+      // IntersectionObserver for color-shifting bubble menu, scroll nodes & morphing book
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      const header = document.getElementById('top-header');
+      const bubbles = Array.from(document.querySelectorAll('.nav-bubble'));
+      const nodes = Array.from(document.querySelectorAll('.scroll-node'));
+      const bookIcon = document.getElementById('morph-book-icon');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            const theme = entry.target.getAttribute('data-theme') || 'stone';
+            header.setAttribute('data-theme', theme);
+            bubbles.forEach((b) => {
+              b.setAttribute('data-theme', theme);
+              b.classList.toggle('is-active', b.getAttribute('data-target') === id);
+            });
+            const activeIdx = sections.findIndex((s) => s.id === id);
+            nodes.forEach((n, idx) => n.classList.toggle('is-lit', idx <= activeIdx));
+            if (bookIcon) bookIcon.classList.toggle('is-morphed', id === 'education');
+          }
+        });
+      }, { rootMargin: '-28% 0px -56% 0px' });
+      sections.forEach((s) => observer.observe(s));
+
+      // Modal backdrop & keyboard support
+      document.getElementById('cv-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'cv-modal') closeCvModal();
+      });
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeCvModal(); closeLightbox(); }
+        if (e.key === 'ArrowRight') stepRec(1);
+        if (e.key === 'ArrowLeft') stepRec(-1);
+      });
+    });
+  </script>
+</body>
+</html>
